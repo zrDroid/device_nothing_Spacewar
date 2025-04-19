@@ -101,9 +101,6 @@ persist.vendor.dpmhalservice.enable=1
 # Fingerprint
 persist.vendor.fingerprint.sensor_location=540|2170|94
 
-# FRP
-ro.frp.pst=/dev/block/bootdevice/by-name/frp
-
 # FUSE passthrough
 persist.sys.fuse.passthrough.enable=true
 
