@@ -1,0 +1,2 @@
+allow { priv_app platform_app platform_app_36 } vendor_sysfs_glyph:dir search;
+allow { priv_app platform_app platform_app_36 } vendor_sysfs_glyph:lnk_file read;
