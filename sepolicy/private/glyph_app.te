@@ -32,3 +32,5 @@ allow glyph_app system_app_data_file:{
 allow glyph_app sysfs_leds:dir search;
 
 allow glyph_app thermal_service:service_manager find;
+
+allow glyph_app sysfs_glyph_cam:file rw_file_perms;
