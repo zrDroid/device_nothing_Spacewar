@@ -10,10 +10,4 @@
   <project name="zrDroid/android_kernel_nothing_sm7325" path="kernel/nothing/sm7325" remote="spacewar-github" revision="refs/heads/lineage-24.0" />
   <project name="zrDroid/android_hardware_nothing" path="hardware/nothing" remote="spacewar-github" revision="refs/heads/lineage-24.0" />
   <project name="zrDroid/proprietary_vendor_nothing_Spacewar" path="vendor/nothing/Spacewar" remote="spacewar-github" revision="refs/heads/lineage-24.0" />
-  <project name="zrDroid/vendor_gapps" path="vendor/gapps" remote="spacewar-github" revision="refs/heads/cinnamonbun" />
-
-  <!-- Keep the shared zrDroid debloat (including STK) deliberately unchanged.
-       Original crDroid vendor/addons is supplied by the ROM manifest; do not duplicate it. -->
-  <remove-project name="crdroidandroid/android_vendor_crdroid" path="vendor/lineage" />
-  <project name="zrDroid/android_vendor_crdroid" path="vendor/lineage" remote="spacewar-github" revision="refs/heads/17.0" />
 </manifest>
