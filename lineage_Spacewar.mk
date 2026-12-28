@@ -15,9 +15,6 @@ $(call inherit-product, device/nothing/Spacewar/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Bundle the zrDroid ARM64 GApps selected by the explicit Spacewar manifest.
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
-
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_Spacewar
 PRODUCT_DEVICE := Spacewar
