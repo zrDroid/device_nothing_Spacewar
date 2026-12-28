@@ -276,9 +276,14 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,true)
 
-# Native libraries whitelist
+# Native libraries whitelist (optional, local Spacewar Nothing Camera).
+# The camera product supplies the original list plus its required libraries.
+ifneq ($(wildcard vendor/nothing/camera-zrdroid/camera.mk),)
+$(call inherit-product, vendor/nothing/camera-zrdroid/camera.mk)
+else
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
+endif
 
 # Neural Networks
 PRODUCT_PACKAGES += \
