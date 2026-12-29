@@ -308,6 +308,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-battery/wireless_boost_en)
 
+# QTI CNE
+PRODUCT_PACKAGES += CneApp.libvndfwk_detect_jni.qti_symlink
+
 # RIL
 PRODUCT_PACKAGES += \
     android.hardware.radio.config-V1-ndk.vendor \
