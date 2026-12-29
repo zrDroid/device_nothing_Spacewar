@@ -358,9 +358,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     telephony-ext
 
-# Thermal telemetry (Spacewar-specific read-only Qualcomm AIDL fork)
+# Thermal telemetry (opt in to Spacewar read-only reporting)
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
+
+$(call soong_config_set_bool,qti_thermal,spacewar_read_only,true)
 
 # Update engine
 PRODUCT_PACKAGES += \

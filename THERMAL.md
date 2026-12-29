@@ -2,16 +2,19 @@
 
 This device change depends on the paired source change in
 `zrDroid/android_hardware_qcom_thermal`, branch `lineage-24.0-legacy-um`.
-Do not build or install this device change alone against the original HAL.
-The Spacewar-only fork retains the native module name
-`android.hardware.thermal-service.qti`. The generic upstream service has the
-same module name, so syncing the wrong repository could silently select its
-trip-writing behavior. Before building, verify the manifest resolves the
-legacy-UM path to the Spacewar fork and its merged read-only implementation.
+The fork is shared by all legacy-UM products in the buildbot. It retains one
+native module, `android.hardware.thermal-service.qti`, and the default upstream
+behavior. Only Spacewar opts in with
+`$(call soong_config_set_bool,qti_thermal,spacewar_read_only,true)`.
+Do not enable this flag on Sweet or any other device. Before building, verify
+that the manifest resolves the legacy-UM path to the fork containing the opt-in
+implementation, rather than the unmodified upstream service (same module name).
 
 ## Buildbot local manifest
 
-Apply these two entries inside the existing local manifest (roomservice.xml).
+The two entries below belong in the shared local manifest (roomservice.xml).
+No product-specific manifest or Buildbot change is required if the replacement
+is already present.
 The device repository does not supply or automatically apply a local manifest.
 
 ```xml
@@ -28,11 +31,13 @@ select `hardware/qcom-caf/common/BoardConfigQcom.mk` through
 `vendor/lineage/config/BoardConfigLineage.mk`. The common Qualcomm configuration
 includes lahaina in `LEGACY_UM_PLATFORMS` and already sets
 `qti_thermal.netlink=false` and adds `hardware/qcom-caf/thermal-legacy-um` to
-`PRODUCT_SOONG_NAMESPACES`. The device product adds only the original
-`android.hardware.thermal-service.qti` AIDL service package. The Spacewar-only
-fork supplies the read-only implementation while retaining the existing init RC
-and VINTF fragment. The final product module list and effective VINTF still need
-joint build/boot validation; there must be exactly one thermal AIDL service.
+`PRODUCT_SOONG_NAMESPACES`. The device product selects the original
+`android.hardware.thermal-service.qti` AIDL service package and enables the
+Spacewar-only boolean. For other legacy-UM devices (including Sweet), unset or
+false selects the original upstream code, sensor configuration and netlink
+behavior. The shared fork retains the native init RC and VINTF fragment. The
+final product module list, effective Soong variables and VINTF still need joint
+build/boot validation; there must be exactly one thermal AIDL service.
 
 ## Scope and acceptance
 
