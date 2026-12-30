@@ -26,6 +26,13 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
 
+# Keep the native Glyph notification listener alongside PixelOS GApps listeners.
+ifeq ($(WITH_GMS),true)
+ifneq ($(wildcard vendor/pixel/gms/products/gms.mk),)
+PRODUCT_PACKAGES += PixelGmsListenerAccessOverlay
+endif
+endif
+
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Soong namespaces
