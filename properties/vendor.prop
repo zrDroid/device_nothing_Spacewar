@@ -183,6 +183,8 @@ vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
 
 # WiFi
+# Keep CNSS error and high-priority messages, omit routine netlink debug output.
+persist.vendor.cnss-daemon.debug_level=2
 wifi.aware.interface=wifi-aware0
 
 # Zygote
