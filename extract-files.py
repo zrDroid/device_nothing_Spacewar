@@ -54,6 +54,8 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace('72 6F 2E 62 6F 6F 74 2E 66 6C 61 73 68 2E 6C 6F 63 6B 65 64', '72 6F 2E 62 6F 6F 74 6C 6F 61 64 65 72 2E 6C 6F 63 6B 65 64'),
     ('vendor/lib64/camera/components/com.vidhance.node.processing.so'): blob_fixup()
         .replace_needed('libui.so', 'libui-v34.so'),
+    ('vendor/etc/lowi.conf'): blob_fixup()
+        .regex_replace(r'(?m)^LOWI_LOG_LEVEL = 4(?=\r?$)', 'LOWI_LOG_LEVEL = 3'),
     ('vendor/etc/msm_irqbalance.conf'): blob_fixup()
         .regex_replace('IGNORED_IRQ=27,23,38$', 'IGNORED_IRQ=27,23,38,115,332'),
     ('vendor/lib64/libdpps.so', 'vendor/lib64/libsnapdragoncolor-manager.so',): blob_fixup()
