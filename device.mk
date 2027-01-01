@@ -197,6 +197,9 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 $(call soong_config_set,camera,package_name,com.nothing.camera)
 
+# Dolby (experimental; native software DAX3)
+$(call inherit-product, hardware/dolby/hidl/hidl.mk)
+
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@3.0-impl-qti-display \

@@ -101,6 +101,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 
+# Dolby HAL matrix and vendor SELinux policy
+include hardware/dolby/hidl/BoardConfigDolby.mk
+
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
 
